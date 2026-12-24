@@ -73,3 +73,33 @@ export const logout = async (): Promise<void> => {
   cachedAccessToken = null;
   await auth.signOut();
 };
+
+export function getAuthErrorMessage(err: unknown): string {
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code?: unknown }).code ?? '')
+      : '';
+  const hostname = typeof window !== 'undefined' ? window.location.hostname : 'domain ini';
+
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return `Domain "${hostname}" belum diizinkan untuk login Google. Tambahkan domain tersebut di Firebase Console (Authentication → Settings → Authorized domains) dan di Google Cloud Console (OAuth Client ID → Authorized JavaScript origins).`;
+    case 'auth/popup-blocked':
+      return 'Jendela pop-up login Google diblokir oleh browser. Izinkan pop-up untuk situs ini lalu coba kembali.';
+    case 'auth/popup-closed-by-user':
+      return 'Jendela login Google ditutup sebelum proses selesai. Silakan coba masuk kembali.';
+    case 'auth/cancelled-popup-request':
+      return 'Permintaan login sebelumnya dibatalkan karena ada jendela login baru.';
+    case 'auth/operation-not-allowed':
+      return 'Metode masuk Google belum diaktifkan pada proyek Firebase Authentication.';
+    case 'auth/network-request-failed':
+      return 'Gagal terhubung ke server Google. Periksa koneksi internet Anda lalu coba kembali.';
+    default: {
+      const detail = err instanceof Error && err.message ? err.message : '';
+      if (code) {
+        return `Login Google gagal (${code}). Pastikan domain "${hostname}" sudah diizinkan dan pop-up browser aktif.`;
+      }
+      return detail || 'Proses masuk Google gagal. Silakan coba kembali.';
+    }
+  }
+}

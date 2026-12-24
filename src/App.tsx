@@ -3,6 +3,7 @@ import type { User } from 'firebase/auth';
 import { Loader2, LogOut, CheckCircle2, AlertCircle, X } from 'lucide-react';
 import {
   clearCachedToken,
+  getAuthErrorMessage,
   googleSignIn,
   initAuth,
   logout,
@@ -210,10 +211,8 @@ export default function App() {
       setMode('drive');
       setActiveTab('editor');
       showToast('success', 'Berhasil terhubung ke Google Drive.');
-    } catch {
-      setAuthNotice(
-        'Proses masuk Google dibatalkan atau diblokir. Izinkan pop-up browser lalu coba kembali.'
-      );
+    } catch (err) {
+      setAuthNotice(getAuthErrorMessage(err));
     } finally {
       setIsLoggingIn(false);
     }
