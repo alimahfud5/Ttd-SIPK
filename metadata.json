@@ -1,0 +1,6 @@
+{
+  "name": "TandaTangan PDF",
+  "description": "Aplikasi web interaktif untuk menempatkan tanda tangan PNG transparan pada dokumen PDF secara otomatis dan visual dengan integrasi Google Drive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
